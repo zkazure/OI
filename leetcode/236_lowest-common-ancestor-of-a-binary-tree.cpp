@@ -20,6 +20,26 @@ struct TreeNode {
  * };
  */
 class Solution {
+public:
+    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
+        if (!root || root == p || root == q)
+            return root;
+
+        TreeNode *left = lowestCommonAncestor(root->left, p, q);
+        TreeNode *right = lowestCommonAncestor(root->right, p, q);
+        if (left && right)
+            return root;
+        else if (left)
+            return left;
+
+        return right;
+    }
+};
+
+// code_end
+
+/** self
+class Solution {
 private:
     bool traversal(TreeNode *root, TreeNode *node) {
         queue<TreeNode*> que;
@@ -55,6 +75,4 @@ public:
         return ans;
     }
 };
-
-// code_end
-
+ */
