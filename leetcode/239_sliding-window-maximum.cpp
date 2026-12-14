@@ -1,5 +1,6 @@
 #include <bits/stdc++.h>
 #include <set>
+#include <queue>
 using namespace std;
 
 // code_start
@@ -7,18 +8,25 @@ using namespace std;
 class Solution {
 public:
     vector<int> maxSlidingWindow(vector<int>& nums, int k) {
+        // 使用正常的 deque 代替优先队列的写法即可
+        deque<int> dq;
         vector<int> ans;
-        multiset<int, greater<int>> window;
 
-        int slow=0, fast=0;
-        while (fast < nums.size()) {
-            while (slow+k-1 >= fast) {
-                window.insert(nums[fast++]);
+        for (int i = 0; i < nums.size(); ++i) {
+            if (dq.front() == i-k) {
+                dq.pop_front();
             }
-            ans.push_back(*window.begin());
 
-            window.erase(window.find(nums[slow++]));
+            while (!dq.empty() && nums[i] >= nums[dq.back()]) {
+                dq.pop_back();
+            }
+            dq.push_back(i);
+
+            if (i+1 >= k) {
+                ans.push_back(nums[dq.front()]);
+            }
         }
+
         return ans;
     }
 
@@ -57,6 +65,28 @@ public:
         return ans;
     }
 };
+
+
+class Solution3 {
+public:
+    vector<int> maxSlidingWindow(vector<int>& nums, int k) {
+        vector<int> ans;
+        multiset<int, greater<int>> window;
+
+        int slow=0, fast=0;
+        while (fast < nums.size()) {
+            while (slow+k-1 >= fast) {
+                window.insert(nums[fast++]);
+            }
+            ans.push_back(*window.begin());
+
+            window.erase(window.find(nums[slow++]));
+        }
+        return ans;
+    }
+
+};
+
 
 int main() {
     // vector<int> test = {1, 3, -1, -3, 5, 3, 6, 7};
