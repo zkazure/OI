@@ -7,6 +7,7 @@ class Solution {
 public:
     vector<vector<int>> merge(vector<vector<int>>& intervals) {
         vector<vector<int>> ans;
+        // 先按照左闭区间排序
         sort(intervals.begin(), intervals.end(),
              [](const vector<int> &a, const vector<int> &b) {
                  return a[0] < b[0];
