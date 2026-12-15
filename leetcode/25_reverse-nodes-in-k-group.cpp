@@ -27,11 +27,11 @@ public:
         ListNode *oldFirst = head;
 
         while (tail != nullptr) {
-            int cnt = 0;
-
-            head = oldFirst;
+            head = oldFirst;    // 上一组旋转前第一个节点，旋转后最后一个节点
             tail = head->next;
 
+            // 找到当前组的最后一个节点的下一个节点
+            int cnt = 0;
             for (; cnt < k && tail != nullptr; ++cnt) {
                 tail = tail->next;
             }
@@ -39,11 +39,13 @@ public:
                 break;
             }
 
-            oldFirst = head->next;
+            oldFirst = head->next; // 旋转前第一个节点
             prev = head->next;
             curr = prev->next;
 
-            prev->next = tail;
+
+            prev->next = tail;  // 链接本组和下一组
+            // 组内翻转
             while (curr != tail) {
                 ListNode *next = curr->next;
 
@@ -52,7 +54,7 @@ public:
                 prev = curr;
                 curr = next;
             }
-            head->next = prev;
+            head->next = prev;  // 链接上一组和本组
         }
 
         return dummy.next;

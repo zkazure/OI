@@ -55,7 +55,7 @@ public:
         // [3, 1] -> [1, 2, 3]
         int res = 0;
         for (int i = 2; i <= n; ++i) {
-            res = (res + k) % n;
+            res = (res + k) % i;
         }
 
         return res + 1;

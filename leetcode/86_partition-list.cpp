@@ -24,15 +24,17 @@ struct ListNode {
 class Solution {
 public:
     ListNode* partition(ListNode* head, int x) {
+        // 拆分成左右两个链表，最后合并
         ListNode left_head, right_head;
         ListNode
             *left_end = &left_head,
             *right_end = &right_head;
 
-        ListNode *node = head;
+        ListNode *node = head;  // node 遍历原链表
         while (node != nullptr) {
             ListNode *backup = node->next;
 
+            // 判断应当接 左/右 链表
             ListNode *&abs_end =
                 (node->val < x) ? left_end : right_end;
 
