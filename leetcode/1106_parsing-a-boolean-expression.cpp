@@ -13,12 +13,15 @@ public:
 
         for (char sym : expression) {
             if (sym == ',' || sym == '(') {
+                // 丢弃 , (
                 continue;
             } else if (sym != ')') {
                 symbols.push(sym);
                 continue;
             }
 
+            // sym == ')' 的时候，执行下面的逻辑。
+            // 先读取操作数，然后读取操作符
             bool hasTrue = false, hasFalse = false;
             while (symbols.top() == 't' || symbols.top() == 'f') {
                 char val = symbols.top();

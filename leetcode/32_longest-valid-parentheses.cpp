@@ -44,7 +44,7 @@ public:
 
 // code_end
 
-/** 双向扫描
+/** 双向扫描 is easier
 class Solution {
 public:
     int longestValidParentheses(string s) {
@@ -93,6 +93,9 @@ class Solution {
 public:
     int longestValidParentheses(string s) {
         // 假设之前的字符串完美匹配，或者从第一个无法匹配的字符 ) 开始
+        // 栈中只保存无法匹配的字符，遇到 ) 就立刻匹配
+        // 因此栈中只会保留等待匹配的 ( 和不可能被匹配的 )
+        // 栈中如果存在 ) 必定是在栈底，标识了连续合法括号开始的位置。
         stack<int> st;
         st.push(-1);
 
@@ -102,9 +105,9 @@ public:
                 st.push(i);
             } else {
                 st.pop();         // 不管如何先匹配
-                if (st.empty()) { // 如果匹配的是一个未匹配的右括号
+                if (st.empty()) { // 如果弹出的是 )，更新连续合法括号开始位置。
                     st.push(i);
-                } else {        // 如果刚刚匹配的是 (
+                } else {        // 如果刚刚匹配的是 (，更新长度
                     maxn = max(maxn, i - st.top());
                 }
             }

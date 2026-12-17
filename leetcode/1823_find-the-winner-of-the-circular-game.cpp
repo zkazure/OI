@@ -45,7 +45,7 @@ public:
 // code_end
 
 
-/** 得到地推公式
+/** 得到递推公式
 class Solution {
 public:
     int findTheWinner(int n, int k) {

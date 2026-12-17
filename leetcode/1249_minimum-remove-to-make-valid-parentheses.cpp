@@ -8,6 +8,7 @@ using namespace std;
 class Solution {
 public:
     string minRemoveToMakeValid(string s) {
+        // 合法的括号一定 left == right
         int left_bracket = 0;
         vector<bool> removed(s.length(), false);
 
@@ -16,6 +17,7 @@ public:
                 left_bracket += 1;
             } else if (s[i] == ')') {
                 if (left_bracket == 0) {
+                    // 没有匹配的左括号，则为非法的右括号
                     removed[i] = true;
                 } else {
                     left_bracket -= 1;
@@ -23,7 +25,8 @@ public:
             }
         }
 
-        for (int i = s.length(); left_bracket > 0 && i >= 0; --i) {
+        // 从右到左，多余的右括号为非法的
+        for (int i = s.length() - 1; left_bracket > 0 && i >= 0; --i) {
             if (s[i] == '(') {
                 removed[i] = true;
                 left_bracket -= 1;
