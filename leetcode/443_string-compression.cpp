@@ -13,13 +13,13 @@ public:
             const char letter = chars[i];
 
             int cnt = 0;
-            while (letter == chars[i]) {
+            while (letter == chars[i]) { // 统计重复字符
                 cnt += 1;
                 i += 1;
             }
 
             chars[ans++] = letter;
-            for (const char &n : to_string(cnt)) {
+            for (const char &n : to_string(cnt)) { // 保存重复次数
                 chars[ans++] = n;
             }
         }
