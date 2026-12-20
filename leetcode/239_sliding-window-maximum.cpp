@@ -13,10 +13,13 @@ public:
         vector<int> ans;
 
         for (int i = 0; i < nums.size(); ++i) {
-            if (dq.front() == i-k) {
+            // 窗口过大的时候 (right - left + 1 > k)，弹出左侧
+            // i - dq.front() + 1 > k => dq.front() < i + 1 - k
+            if (!dq.empty() && dq.front() < i-k+1) {
                 dq.pop_front();
             }
 
+            // 保持单调
             while (!dq.empty() && nums[i] >= nums[dq.back()]) {
                 dq.pop_back();
             }
@@ -29,7 +32,6 @@ public:
 
         return ans;
     }
-
 };
 
 // code_end
