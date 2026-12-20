@@ -1,3 +1,6 @@
+#include <vector>
+using namespace std;
+
 class Solution {
 private:
     void reverse(vector<int>& nums, int left, int right) {

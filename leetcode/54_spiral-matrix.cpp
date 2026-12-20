@@ -21,6 +21,8 @@ public:
         ans.push_back(matrix[i][right]);
       }
       right -= 1;
+
+      // 遍历左右，反而要检查上下
       if (top <= bottom) {
         for (int i = right; i >= left; --i) {
           ans.push_back(matrix[bottom][i]);
