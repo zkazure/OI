@@ -28,9 +28,9 @@ private:
     vector<vector<int>> ans;
     vector<int> path;
     void traversal(TreeNode *node, int reminder) {
-        if (reminder==0 && !node->left && !node->right){
-          ans.push_back(path);
-          return;  
+        if (reminder==0 && !node->left && !node->right) {
+            ans.push_back(path);
+            return;
         }
 
         if (node->left) {
@@ -50,7 +50,7 @@ public:
 
         path.push_back(root->val);
         traversal(root, targetSum-root->val);
-        return ans; 
+        return ans;
     }
 };
 

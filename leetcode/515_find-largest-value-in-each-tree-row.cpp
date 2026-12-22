@@ -32,7 +32,7 @@ public:
         queue<TreeNode*> que;
         que.push(root);
         while (!que.empty()) {
-            int size = que.size();
+            int size = que.size(); // 这一层节点的数量
             int num = INT_MIN;
             for (int i=0; i<size; ++i) {
                 TreeNode *node = que.front();
