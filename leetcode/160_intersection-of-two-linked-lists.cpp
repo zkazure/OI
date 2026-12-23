@@ -17,7 +17,25 @@ struct ListNode {
  *     ListNode(int x) : val(x), next(NULL) {}
  * };
  */
+
 class Solution {
+public:
+    ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) {
+        // 既然两个链表的长度不一定相等，那么我们让每个指针都把两个链表走完不就相等了吗。
+        // 如果不相交的话，各自走到 nullptr，然后退出。
+        ListNode *pa = headA, *pb = headB;
+
+        while (pa != pb) {
+            pa = (pa) ? pa->next : headB;
+            pb = (pb) ? pb->next : headA;
+        }
+
+        return pa;
+    }
+};
+
+
+class mySolution {
 public:
     ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) {
         int len_a = 0, len_b = 0;
