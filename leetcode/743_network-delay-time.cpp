@@ -6,14 +6,19 @@ using namespace std;
 class Solution {
 public:
     int networkDelayTime(vector<vector<int>>& times, int n, int k) {
+        // graph[src] = {<dst, dis>, ...} 邻接表
         vector<vector<pair<int, int>>> graph(n+1);
         for (const auto& e: times) {
             int src = e[0], dst = e[1], dis = e[2];
             graph[src].push_back({dst, dis});
         }
 
+        // 起点到各点的距离
         vector<int> diss(n+1, -1);
         diss[k] = 0;
+
+        // 使用优先队列排序，队头永远是新找到的最短路径
+        // <路径的长度, 路径的终点>
         priority_queue<pair<int, int>, vector<pair<int, int>>, std::greater<pair<int, int>>> pq;
         pq.push({diss[k], k});
 
@@ -21,21 +26,23 @@ public:
             auto [last_short, last_node] = pq.top();
             pq.pop();
 
+            // 并非想要的最短路径（不断 push，但是没有删除旧路径长度）
             if (last_short > diss[last_node]) continue;
 
 
             for (const auto& e : graph[last_node]) {
                 const auto& [dst, dis] = e;
 
-                if (diss[dst] < 0) {
+                if (diss[dst] < 0) { // 之前的路径尚未抵达该点
                     diss[dst] = last_short + dis;
                     pq.push({diss[dst], dst});
-                } else if (diss[dst] > last_short + dis) {
+                } else if (diss[dst] > last_short + dis) { // 新路径长度更短
                     diss[dst] = last_short + dis;
                     pq.push({diss[dst], dst});
                 }
             }
         }
+
 
         int ans = 0;
         for (int i = 1; i <= n; ++i) {
