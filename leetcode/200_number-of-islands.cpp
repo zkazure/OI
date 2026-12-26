@@ -6,6 +6,7 @@ using namespace std;
 class Solution {
 public:
     int numIslands(vector<vector<char>>& grid) {
+        // 其实是简单的计算联通分量的式子
         if (grid.empty() || grid[0].empty()) return 0;
 
         int cnt = 0;

@@ -24,14 +24,16 @@ struct TreeNode {
 class Solution {
 public:
     TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
+        // 本质上当 p，q 分别在当前节点的左右子树，或者 p/q 自己就是根节点
+        // 那么此时根节点就是最近共同祖先
         if (!root) return root;
 
-        if (p->val > root->val && q->val > root->val)
+        if (p->val > root->val && q->val > root->val) // 都在左子树
             return lowestCommonAncestor(root->right, p, q);
-        else if (p->val < root->val && q->val < root->val)
+        else if (p->val < root->val && q->val < root->val) // 都在右子树
             return lowestCommonAncestor(root->left, p, q);
 
-        return root;
+        return root;            // 分别在左右子树
     }
 };
 
